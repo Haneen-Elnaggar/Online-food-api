@@ -5,9 +5,10 @@ const categorySchema = new mongoose.Schema({
     name:{
         type:String,
         required:[true,'category name required'],
-        unique:[true,'category name must br unique'],
+        unique:[true,'category name must be unique'],
+        trim:true,      //removing leading and trailing whitespace
         minLength:[3,'too short category name'],
-        maxLength:[50,'too long category name']
+        maxLength:[32,'too long category name']
     },
     slug:{
         type:String,
@@ -22,6 +23,4 @@ const categorySchema = new mongoose.Schema({
 );
 
 // create model
-const categoryModel = mongoose.model('Category' , categorySchema);
-
-module.exports = categoryModel;
+module.exports =mongoose.model('Category' , categorySchema);
