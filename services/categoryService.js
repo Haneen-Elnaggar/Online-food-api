@@ -2,7 +2,7 @@ const slugify = require('slugify')
 const asyncHandler = require("express-async-handler");
 
 const Category = require('../models/categoryModel');
-const ApiError = require('../utills/apiError')
+const ApiError = require('../utills/apiError');
 
 // @desc   create category
 // @route  POST /api/categories

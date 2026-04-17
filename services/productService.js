@@ -9,7 +9,9 @@ const Product = require('../models/productModel');
 //@route    POST /api/products
 //access    private
 exports.createProduct = asyncHandler(async(req,res)=>{
-    req.body.slug = slugify(req.body.name);
+    if(req.body.name){
+        req.body.slug = slugify(req.body.name);
+    }
     const product = await Product.create(req.body);
     res.status(201).json({data:product});
 });

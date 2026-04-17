@@ -14,15 +14,18 @@ const {
     updateCategoryValidator,
     deleteCategoryValidator
 } = require('../utills/validators/categoryValidator');
+
+const authService = require('../services/authService');
+
 const router = express.Router();
 
 router.route('/')
     .get(getCategories)
-    .post(createCategoryValidator,createCategory);
+    .post(authService.protect,authService.allowedTo('admin','manager'),createCategoryValidator,createCategory);
 
 router.route('/:id')
     .get(getCategoryValidator,getCategory)
-    .put(updateCategoryValidator,updateCategory)
-    .delete(deleteCategoryValidator,deleteCategory);
+    .put(authService.protect,authService.allowedTo('admin','manager'),updateCategoryValidator,updateCategory)
+    .delete(authService.protect,authService.allowedTo('admin'),deleteCategoryValidator,deleteCategory);
 
 module.exports = router;
