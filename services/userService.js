@@ -1,78 +1,36 @@
-const asyncHandler = require('express-async-handler');
-const slugify = require('slugify');
+const asyncHandler = require("express-async-handler");
 const bcrypt = require('bcryptjs');
 
 const User = require('../models/userModel');
 const ApiError = require('../utills/apiError');
 const createToken = require('../utills/createToken');
+const factory = require('./handlerFactory');
 
 
 //@desc     create user
 //@route    POST /api/users
 //access    private
-exports.createUser = asyncHandler(async(req,res)=>{
-    if(req.body.name){
-        req.body.slug = slugify(req.body.name);
-    }
-    const user = await User.create(req.body);
-    res.status(201).json({data:user});
-});
+exports.createUser = factory.createOne(User);
 
 //@desc     get list of users
 //@route    GET /api/users
 //access    private
-exports.getUsers = asyncHandler(async(req,res)=>{
-    const page = req.query.page *1 || 1;
-    const limit = req.query.limit *1 || 5;
-    const skip = (page-1)*limit;
-
-    const users = await User.find({}).skip(skip).limit(limit);
-    res.status(200).json({results:users.length,page,data:users});
-});
+exports.getUsers = factory.getAll(User);
 
 //@desc     get specific user
 //@route    GET /api/users/:id
 //access    private
-exports.getUser = asyncHandler(async(req,res,next)=>{
-    const {id} = req.params;
-    const user = await User.findById(id);
-    if(!user){
-        return next(new ApiError(`No user for this id: ${id}`,404));
-    }
-    res.status(200).json({data:user});
-});
+exports.getUser = factory.getOne(User);
 
 //@desc     update specific user
 //@route    PUT /api/users/:id
 //access    private
-exports.updateUser = asyncHandler(async(req,res,next)=>{
-    if(req.body.name)   req.body.slug = slugify(req.body.name);
-    const user = await User.findByIdAndUpdate(req.params.id,{
-        name:req.body.name,
-        slug:req.body.slug,
-        phone:req.body.phone,
-        role:req.body.role
-    },{new:true}
-    );
-
-    if(! user){
-        return next(new ApiError(`there is no user for this id: ${req.params.id}`,404));
-    }
-    res.status(200).json({data:user});
-});
+exports.updateUser = factory.updateOne(User);
 
 //@desc     delete specific user
 //@route    DELETE /api/users/:id
 //access    private
-exports.deleteUser = asyncHandler(async(req,res,next)=>{
-    const {id} = req.params;
-    const user = await User.findByIdAndDelete(id);
-
-    if(! user){
-        return next(new ApiError(`there is no user for this id: ${id}`,404));
-    }
-    res.status(204).json({data:user});
-});
+exports.deleteUser = factory.deleteOne(User);
 
 //@desc     change user password
 //@route    PUT /api/users/changePassword/:id

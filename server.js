@@ -1,6 +1,8 @@
 const express = require('express');
 const dotenv = require('dotenv');
 const morgan = require('morgan');
+const qs = require('qs');
+
 dotenv.config({path:'config.env'});
 
 const ApiError = require('./utills/apiError');
@@ -15,6 +17,8 @@ const app = express()
 
 // Middleware
 app.use(express.json());
+
+app.set('query parser', str=> qs.parse(str));
 
 if(process.env.NODE_ENV == 'development'){
     app.use(morgan('dev'));

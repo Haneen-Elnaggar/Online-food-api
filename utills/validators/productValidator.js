@@ -31,11 +31,6 @@ exports.createProductValidator = [
     .withMessage('price must be a number')
     .isFloat({max:20000})
     .withMessage('Too much product price'),
-    check('weight')
-    .notEmpty()
-    .withMessage('the weight is required')
-    .isNumeric()
-    .withMessage('weight must be a number'),
     check('size')
     .notEmpty()
     .withMessage('product size is required')

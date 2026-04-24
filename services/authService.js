@@ -118,7 +118,6 @@ exports.forgetPassword = asyncHandler(async(req,res,next)=>{
     const smsMessage = `Hi ${user.name}, we recieved a request to reset the password on your food application account. \n
         ${resetCode}\n enter this code to complete the reset, valid for 10 minutes`;
 
-
     try{
         await sendSMS(user.phone,smsMessage);
 

@@ -16,7 +16,8 @@ const categorySchema = new mongoose.Schema({
     },
     order_num:{
         type:Number,
-        required:[true,'category must have order number']
+        required:[true,'category must have order number'],
+        unique:[true,'category order_num must be unique'],
     },
 },
 { timestamps:true}

@@ -27,10 +27,6 @@ const productSchema = new mongoose.Schema({
         required:[true,'product price is required'],
         max:[20000,'Too much product price']
     },
-    weight:{
-        type:Number,
-        required:[true,'weight of product is required']
-    },
     size:{
         type:String,
         enum:["small","medium","large"],
@@ -59,5 +55,9 @@ const productSchema = new mongoose.Schema({
 {
     timestamps:true
 });
+
+productSchema.pre(/^find/,function(){
+    this.populate({path:'category',select:'name'});
+})
 
 module.exports = mongoose.model('Product',productSchema);

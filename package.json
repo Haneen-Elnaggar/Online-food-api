@@ -20,6 +20,7 @@
   },
   "homepage": "https://github.com/Haneen-Elnaggar/Online-food-api#readme",
   "dependencies": {
+    "axios": "^1.15.2",
     "bcryptjs": "^3.0.3",
     "crypto-js": "^4.2.0",
     "dotenv": "^17.3.1",
@@ -29,6 +30,7 @@
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.3.0",
     "morgan": "^1.10.1",
+    "qs": "^6.15.1",
     "slug": "^11.0.1",
     "slugify": "^1.6.8",
     "twilio": "^5.13.1"
