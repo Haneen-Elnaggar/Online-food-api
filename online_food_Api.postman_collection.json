@@ -1,0 +1,1111 @@
+{
+  "info": {
+    "_postman_id": "505d791f-4d4c-481d-b3ae-a1a9995890ce",
+    "name": "online food Api",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "51536024",
+    "_collection_link": "https://go.postman.co/collection/51536024-505d791f-4d4c-481d-b3ae-a1a9995890ce?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Categories",
+      "item": [
+        {
+          "name": "create category",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{JWT}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\":\"category1\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{URL}}/api/categories/",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "api",
+                "categories",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get list of categories",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{JWT}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\":\"category1\"\r\n}"
+            },
+            "url": {
+              "raw": "{{URL}}/api/categories/",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "api",
+                "categories",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get specific category",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{JWT}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\":\"category1\"\r\n}"
+            },
+            "url": {
+              "raw": "{{URL}}/api/categories/",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "api",
+                "categories",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update specific category",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{URL}}/api/categories/69d7d164cf967413fbd174dd",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "api",
+                "categories",
+                "69d7d164cf967413fbd174dd"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete specific category",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{URL}}/api/categories/69d7d164cf967413fbd174dd",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "api",
+                "categories",
+                "69d7d164cf967413fbd174dd"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "products",
+      "item": [
+        {
+          "name": "create product",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{JWT}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\":\"product1\",\r\n    \"description\":\"This is a product\",\r\n    \"price\":10.99,\r\n    \"category\":\"69d8b2277b48886c54507b60\",\r\n    \"quantity\":1,\r\n    \"weight\":1.5,\r\n    \"size\":\"small\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{URL}}/api/products/",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get list of products",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{URL}}/api/products?limit=10",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get specific product",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{URL}}/api/products/69d8bb0e4edccab3f25b951f",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "69d8bb0e4edccab3f25b951f"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update specific product",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{URL}}/api/products/69d8bb0e4edccab3f25b951f",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "69d8bb0e4edccab3f25b951f"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete specific product",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{URL}}/api/products/69d7d164cf967413fbd174dd",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "69d7d164cf967413fbd174dd"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "users(admin)",
+      "item": [
+        {
+          "name": "create user",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{JWT}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\":\"category1\"\r\n}"
+            },
+            "url": {
+              "raw": "{{URL}}/api/users/",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get list of users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{URL}}/api/users/",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get specific user",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{URL}}/api/users/69dfbb6d2125579e6043122b",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "69dfbb6d2125579e6043122b"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update specific user",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{JWT}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\":\"user2\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{URL}}/api/users/69dfbb6d2125579e6043122b",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "69dfbb6d2125579e6043122b"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete specific user",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{JWT}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\":\"category1\"\r\n}"
+            },
+            "url": {
+              "raw": "{{URL}}/api/users/69dfbb6d2125579e6043122b",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "69dfbb6d2125579e6043122b"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Authontication",
+      "item": [
+        {
+          "name": "signup",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{URL}}/api/auth/signup",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "signup"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "login",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"phone\":\"01096301225\",\r\n    \"password\":\"123456\",\r\n    \"passwordConfirm\":\"123456\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{URL}}/api/auth/login",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "forget password",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{URL}}/api/auth/forgetPassword",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "forgetPassword"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "verify Reset Code",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{URL}}/api/auth/verifyResetCode",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "verifyResetCode"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "reset password",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{URL}}/api/auth/resetPassword",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "resetPassword"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "logged users",
+      "item": [
+        {
+          "name": "get logged user data",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{URL}}/api/users/getMe",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "getMe"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update logged user data",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{URL}}/api/users/updateMe",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "updateMe"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update logged user password",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{JWT}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"password\":\"1234567\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{URL}}/api/users/changeMyPassword",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "changeMyPassword"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete logged user data",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{URL}}/api/users/deleteMe",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "deleteMe"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Coupons",
+      "item": [
+        {
+          "name": "createCoupon",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{JWT}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\":\"coupon1\",\r\n    \"expire\":\"24-09-2006\",\r\n    \"discount\":15\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{URL}}/api/coupons",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "api",
+                "coupons"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get list of coupons",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"phone\":\"01096301225\",\r\n    \"password\":\"123456\",\r\n    \"passwordConfirm\":\"123456\"\r\n}"
+            },
+            "url": {
+              "raw": "{{URL}}/api/coupons",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "api",
+                "coupons"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get specific coupon",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{URL}}/api/coupons/:",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "api",
+                "coupons",
+                ":"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update specific coupon",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{JWT}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\":\"c2\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{URL}}/api/coupons/69e9abdbb735e1f5df3d2188",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "api",
+                "coupons",
+                "69e9abdbb735e1f5df3d2188"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete specific coupon",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{URL}}/api/coupons/:",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "api",
+                "coupons",
+                ":"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "carts",
+      "item": [
+        {
+          "name": "add Product To Cart",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{JWT}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{URL}}/api/carts",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "api",
+                "carts"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get logged user cart",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{JWT}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "{{URL}}/api/carts",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "api",
+                "carts"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update cart item quantity",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{JWT}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "{{URL}}/api/carts/4444444",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "api",
+                "carts",
+                "4444444"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "remove specific cart item",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{JWT}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "{{URL}}/api/carts/111111",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "api",
+                "carts",
+                "111111"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "apply coupon",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{JWT}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "{{URL}}/api/carts/applyCoupon",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "api",
+                "carts",
+                "applyCoupon"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "clear cart",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{JWT}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "{{URL}}/api/carts",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "api",
+                "carts"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Orders",
+      "item": [
+        {
+          "name": "Create cash order",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{JWT}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "{{URL}}/api/orders/69e9d130f9d5b5e3b517586e",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "69e9d130f9d5b5e3b517586e"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get list of orders",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{URL}}/api/orders/",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get specific order",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "Update order status",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{JWT}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{URL}}/api/orders/69eb8bcdc00edd4c140f7335/status",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "69eb8bcdc00edd4c140f7335",
+                "status"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update order to paid",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{JWT}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{URL}}/api/orders/69eb8bcdc00edd4c140f7335/pay",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "69eb8bcdc00edd4c140f7335",
+                "pay"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
