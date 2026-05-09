@@ -5,7 +5,9 @@ const {
     getProducts,
     getProduct,
     updateProduct,
-    deleteProduct
+    deleteProduct,
+    uploadProductImage,
+    resizeProductImages
 }= require('../services/productService');
 
 const {
@@ -21,11 +23,11 @@ const router = express.Router();
 
 router.route('/')
     .get(getProducts)
-    .post(authService.protect,authService.allowedTo('admin','manager'),createProductValidator,createProduct)
+    .post(authService.protect,authService.allowedTo('admin','manager'),uploadProductImage,resizeProductImages,createProductValidator,createProduct)
 
 router.route('/:id')
     .get(getProductValidator,getProduct)
-    .put(authService.protect,authService.allowedTo('admin','manager'),updateProductValidator,updateProduct)
+    .put(authService.protect,authService.allowedTo('admin','manager'),uploadProductImage,resizeProductImages,updateProductValidator,updateProduct)
     .delete(authService.protect,authService.allowedTo('admin'),deleteProductValidator,deleteProduct)
 
 module.exports = router;

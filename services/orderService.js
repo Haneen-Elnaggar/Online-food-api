@@ -1,4 +1,5 @@
 const asyncHandler = require('express-async-handler');
+const stripe = require('stripe')(process.env.STRIPE_SECRET)
 
 const Order = require('../models/orderModel');
 const Cart = require('../models/cartModel');
@@ -9,7 +10,7 @@ const ApiError = require('../utills/apiError');
 
 // @desc   create cash order
 // @route  GET /api/orders/:cartId
-// access  public/ (logged user)
+// access  protected/ (logged user)
 exports.createCashOrder =asyncHandler(async(req,res,next)=>{
     // 1- get cart by cartId in params , check if not exist => err
     const cart = await Cart.findById(req.params.cartId);
@@ -22,6 +23,7 @@ exports.createCashOrder =asyncHandler(async(req,res,next)=>{
         return next (new ApiError(`this cart not belong to you`,404));
     }
     // 2- get user location from body 
+    console.log(req.body);
     const userLocation = req.body.userLocation; // like [31.2, 30.9]
 
     // 3- get distanceInKm, durationInMinutes 
@@ -71,7 +73,7 @@ exports.createCashOrder =asyncHandler(async(req,res,next)=>{
 
 // @desc   get list of orders
 // @route  GET /api/orders/
-// access  public/ (logged user)
+// access  protected/ (logged user)
 exports.getAllOrders =factory.getAll(Order);
 
 exports.filterOrdersForLoggedUser =asyncHandler(async(req,res,next)=>{
@@ -84,7 +86,7 @@ exports.filterOrdersForLoggedUser =asyncHandler(async(req,res,next)=>{
 
 // @desc   get specific order
 // @route  GET /api/orders/:id
-// access  public/ (logged user)
+// access  protected/ (logged user)
 exports.getOrder =factory.getOne(Order);
 
 
@@ -114,3 +116,55 @@ exports.updateOrderToPaid =asyncHandler(async(req,res,next)=>{
     res.status(200).json({status:"success",data:order});
 });
 
+// @desc   get checkout session from stripe and send it as response
+// @route  GET /api/orders/checkout-session/cartId
+// access  protected/ (logged user)
+exports.checkoutSession = asyncHandler(async(req,res,next)=>{
+    // 1- get cart depend on cartId
+    const cart = await Cart.findById(req.params.cartId);
+    if(!cart){
+        return next(new ApiError(`No cart for this id: ${req.params.cartId}`,404));
+    }
+
+    if(cart.user._id.toString() !== req.user._id.toString()){
+        return next(new ApiError(`This cart not belong to you `,404));
+    }
+
+    const userLocation = req.body.userLocation;
+
+    const {distanceInKm,durationInMinutes}= await getDistanceAndTimeDelivary(userLocation);
+
+    if(! distanceInKm || !durationInMinutes){
+        return next(new ApiError('invalid delivery calculation'));
+    }
+
+    if(distanceInKm > 30){
+        return next(new ApiError('out of delivery zone',400));
+    }
+
+    const shippingPrice = 15 + Math.ceil(distanceInKm / 5)*6       //An additional 6 EGP is added for every 5km
+    const cartPrice = cart.totalPriceAfterDiscount? cart.totalPriceAfterDiscount : cart.totalCartPrice;
+    const totalOrderPrice = cartPrice + shippingPrice;
+
+    const session = await stripe.checkout.sessions.create({
+        line_items:[{
+            price_data:{
+                currency:'egp',
+                product_data:{
+                    name:`Order for ${req.user.name}`
+                },
+                unit_amount:totalOrderPrice*100,
+            },
+            quantity:1
+        }],
+        mode:'payment',
+        success_url:`${req.protocol}://${req.get('host')}/orders`,
+        cancel_url :`${req.protocol}://${req.get('host')}/cart`,
+        client_reference_id:req.params.cartId,
+        metadata:req.body.shippingAddress
+    })
+
+    res.status(200).json({status:"success",session});
+});
+
+// make refactor of calc totalOrderPrice by location

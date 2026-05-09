@@ -27,6 +27,9 @@ exports.createCategoryValidator =[
     .withMessage('category must have order number')
     .isNumeric()
     .withMessage('order number must be a number')
+    ,
+    check('image')
+    
     ,validatorMiddleware
 ];
 

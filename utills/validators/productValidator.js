@@ -63,7 +63,13 @@ exports.createProductValidator = [
                 )
             }
         })
-    }),
+    }),check('imageCover')
+    .notEmpty()
+    .withMessage('product image cover is required'),
+    check('images')
+    .optional()
+    .isArray()
+    .withMessage('image should be array of string'),
     validatorMiddleware
 ];
 

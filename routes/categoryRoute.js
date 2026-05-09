@@ -5,7 +5,9 @@ const {
     getCategories,
     getCategory,
     updateCategory,
-    deleteCategory
+    deleteCategory,
+    uploadCategoryImage,
+    resizeImage
 } = require('../services/categoryService');
 
 const {
@@ -21,11 +23,11 @@ const router = express.Router();
 
 router.route('/')
     .get(getCategories)
-    .post(authService.protect,authService.allowedTo('admin','manager'),createCategoryValidator,createCategory);
+    .post(authService.protect,authService.allowedTo('admin','manager'),uploadCategoryImage,resizeImage,createCategoryValidator,createCategory);
 
 router.route('/:id')
     .get(getCategoryValidator,getCategory)
-    .put(authService.protect,authService.allowedTo('admin','manager'),updateCategoryValidator,updateCategory)
+    .put(authService.protect,authService.allowedTo('admin','manager'),uploadCategoryImage,resizeImage,updateCategoryValidator,updateCategory)
     .delete(authService.protect,authService.allowedTo('admin'),deleteCategoryValidator,deleteCategory);
 
 module.exports = router;

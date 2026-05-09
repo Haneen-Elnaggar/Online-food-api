@@ -7,7 +7,7 @@ const User = require('../models/userModel');
 const ApiError = require('../utills/apiError');
 const createToken = require('../utills/createToken');
 const sendSMS = require('../utills/sendSMS');
-
+const sanitizeUser = require('../utills/sanitizeData');
 
 //@desc     signup
 //@route    POST api/auth/signup
@@ -23,7 +23,7 @@ exports.signup = asyncHandler(async(req,res)=>{
     //2- create token
     const token = createToken(user._id)
 
-    res.status(201).json({data:user , token});
+    res.status(201).json({data:sanitizeUser(user) , token});
 });
 
 //@desc     login

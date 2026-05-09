@@ -1,7 +1,12 @@
+const path = require('path')
+
 const express = require('express');
 const dotenv = require('dotenv');
 const morgan = require('morgan');
 const qs = require('qs');
+const rateLimit = require('express-rate-limit');
+const hpp = require('hpp');
+const helmet = require('helmet');
 
 dotenv.config({path:'config.env'});
 
@@ -16,7 +21,9 @@ dbConnection();
 const app = express()
 
 // Middleware
-app.use(express.json());
+app.use(express.json({limit:'10kb'}));
+
+app.use('/uploads',express.static(path.join(__dirname,'uploads')));
 
 app.set('query parser', str=> qs.parse(str));
 
@@ -24,6 +31,16 @@ if(process.env.NODE_ENV == 'development'){
     app.use(morgan('dev'));
     console.log(`mode: ${process.env.NODE_ENV}`);
 }
+
+const limiter = rateLimit({
+    windowMs:15*60*1000,
+    limit: 100,
+    message: 'Too many attempts, try again later'
+});
+
+app.use(helmet());
+app.use(hpp({whitelist:['price','quantity']}));
+app.use('/api',limiter);
 
 //mount routes
 mountRoutes(app);

@@ -1,5 +1,28 @@
+const asyncHandler = require('express-async-handler');
+const {v4:uuidv4} = require('uuid');
+const sharp = require('sharp');
+
 const Category = require('../models/categoryModel');
 const factory = require('./handlerFactory');
+const {uploadSingleImage}=require('../middleware/uploadImageMiddleware');
+
+exports.uploadCategoryImage = uploadSingleImage('image');
+
+exports.resizeImage = asyncHandler(async(req,res,next)=>{
+    if(req.file){
+        const filename = `category-${uuidv4()}-${Date.now()}.jpeg`;
+        await sharp(req.file.buffer)
+        .resize(600,600)
+        .toFormat('jpeg')
+        .jpeg({quality:90})
+        .toFile(`uploads/categories/${filename}`);
+
+        // save in db
+        req.body.image = filename;
+    }
+    next();
+    
+})
 
 // @desc   create category
 // @route  POST /api/categories

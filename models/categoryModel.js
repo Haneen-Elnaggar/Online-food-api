@@ -19,9 +19,29 @@ const categorySchema = new mongoose.Schema({
         required:[true,'category must have order number'],
         unique:[true,'category order_num must be unique'],
     },
+    image:{
+        type:String,
+        required:[true,'category image required']
+    }
 },
 { timestamps:true}
 );
+
+
+const setImageUrl = (doc)=>{
+    if(doc.image){
+        const imageUrl = `${process.env.BASE_URL}/categories/${doc.image}`;
+        doc.image = imageUrl;
+    }
+}
+
+categorySchema.post('init',(doc)=>{
+    setImageUrl(doc);
+});
+
+categorySchema.post('save',(doc)=>{
+    setImageUrl(doc);
+});
 
 // create model
 module.exports =mongoose.model('Category' , categorySchema);
