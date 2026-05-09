@@ -1104,6 +1104,43 @@
             }
           },
           "response": []
+        },
+        {
+          "name": "get checkout session",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{JWT}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\":\"product1\",\r\n    \"description\":\"This is a product\",\r\n    \"price\":10.99,\r\n    \"category\":\"69d8b2277b48886c54507b60\",\r\n    \"quantity\":1,\r\n    \"weight\":1.5,\r\n    \"size\":\"small\"\r\n}"
+            },
+            "url": {
+              "raw": "{{URL}}/api/orders/checkout-session/75212324545232565452",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "checkout-session",
+                "75212324545232565452"
+              ]
+            }
+          },
+          "response": []
         }
       ]
     }
