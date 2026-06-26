@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Support</title>
+
+    <link rel="stylesheet" href="./css/support.css">
+</head>
+<body>
+
+<div class="chat-container">
+
+    <div class="chat-header">
+        <h2>Customer Service</h2>
+        <p>Ask us anything about your order</p>
+    </div>
+
+    <div class="chat-messages" id="chatMessages">
+
+        <div class="message admin">
+            Hello 👋 How can we help you today?
+        </div>
+
+    </div>
+
+    <form class="chat-input" id="chatForm">
+
+        <input
+            type="text"
+            id="messageInput"
+            placeholder="Type your message..."
+        >
+
+        <button type="submit">
+            Send
+        </button>
+
+    </form>
+
+</div>
+<script src="/socket.io/socket.io.js"></script>
+<script src="./js/support.js"></script>
+
+</body>
+</html>

@@ -1,6 +1,6 @@
 const ApiError = require('../utills/apiError');
 
-const globalError= (err,req,res,next)=>{
+const globalError= (err,req,res)=>{
     err.statusCode = err.statusCode || 500;
     err.status = err.status || 'error';
 

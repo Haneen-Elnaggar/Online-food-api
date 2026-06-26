@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Services</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f5f5f5;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    width:900px;
+}
+
+.title{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.cards{
+    display:flex;
+    gap:30px;
+}
+
+.card{
+    flex:1;
+    background:white;
+    border-radius:15px;
+    padding:40px;
+    text-align:center;
+    box-shadow:0 4px 12px rgba(0,0,0,.1);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.icon{
+    font-size:60px;
+    margin-bottom:20px;
+}
+
+.card h2{
+    margin-bottom:15px;
+}
+
+.card p{
+    color:#666;
+    margin-bottom:25px;
+}
+
+.btn{
+    display:inline-block;
+    padding:12px 25px;
+    background:#ff6b00;
+    color:white;
+    text-decoration:none;
+    border-radius:8px;
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="title">
+        <h1>Order Support Center</h1>
+        <p>Choose a service</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">📞</div>
+
+            <h2>Contact Restaurant</h2>
+
+            <p>
+                Chat with customer service and ask about your order.
+            </p>
+
+            <a href="support.html" class="btn">
+                Open Chat
+            </a>
+        </div>
+
+        <div class="card">
+            <div class="icon">📍</div>
+
+            <h2>Track My Order</h2>
+
+            <p>
+                Follow your order in real time on the map.
+            </p>
+
+            <a href="tracking.html" class="btn">
+                Track Order
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customer Service Dashboard</title>
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <div class="header">
+        <h1>Customer Service Dashboard</h1>
+        <span id="status">Waiting for customers...</span>
+    </div>
+
+    <div class="main-content">
+
+    <div class="customers-panel">
+        <h3>Connected Customers</h3>
+
+        <ul id="customersList"></ul>
+    </div>
+
+    <div class="chat-section">
+
+        <div class="chat-box" id="chatBox"></div>
+
+        <form id="adminForm">
+
+            <input
+                type="text"
+                id="adminMessage"
+                placeholder="Write reply..."
+            >
+
+            <button type="submit">
+                Send
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/admin.js"></script>
+
+</body>
+</html>

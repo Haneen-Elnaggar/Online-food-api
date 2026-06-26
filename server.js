@@ -7,6 +7,7 @@ const qs = require('qs');
 const rateLimit = require('express-rate-limit');
 const hpp = require('hpp');
 const helmet = require('helmet');
+const http = require('http');
 
 dotenv.config({path:'config.env'});
 
@@ -14,11 +15,16 @@ const ApiError = require('./utills/apiError');
 const globalError = require('./middleware/errorMiddleware')
 const dbConnection = require('./config/database');
 const mountRoutes = require('./routes/mountRoutes');
+const initSocket = require('./socket/socket')
 
 // connect db
 dbConnection();
 
 const app = express()
+const server = http.createServer(app);
+initSocket(server);
+
+app.use(express.static('public'));
 
 // Middleware
 app.use(express.json({limit:'10kb'}));
@@ -52,9 +58,8 @@ app.use((req,res,next)=>{
 // Global error handling middleware for express
 app.use(globalError)
 
-
 const PORT = process.env.PORT || 3000;
-const server = app.listen(PORT,()=>{
+server.listen(PORT,()=>{
     console.log(`App Running On Port ${PORT}`);
 });
 
