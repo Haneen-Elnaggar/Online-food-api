@@ -28,7 +28,7 @@ const userSchema = new mongoose.Schema({
     passwordResetVerified:Boolean,
     role:{
         type:String,
-        enum:['admin','user','manager'],
+        enum:['admin','user','manager','driver'],
         default:'user'
     },
     active:{

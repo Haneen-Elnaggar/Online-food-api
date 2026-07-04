@@ -2,6 +2,7 @@ const asyncHandler = require('express-async-handler');
 const stripe = require('stripe')(process.env.STRIPE_SECRET)
 
 const Order = require('../models/orderModel');
+const User = require('../models/userModel');
 const Cart = require('../models/cartModel');
 const Product = require('../models/productModel');
 const {getDistanceAndTimeDelivary} = require('./delivaryService');
@@ -51,7 +52,12 @@ exports.createCashOrder =asyncHandler(async(req,res,next)=>{
         shippingAddress:req.body.shippingAddress,
         deliveryTime:durationInMinutes,
         shippingPrice,
-        totalOrderPrice
+        totalOrderPrice,
+
+        deliveryLocation:{
+            lat:userLocation[0],
+            lng:userLocation[1]
+        }
     })
     //8-  After creating order , decrement product quantity
     if(order){
@@ -70,6 +76,30 @@ exports.createCashOrder =asyncHandler(async(req,res,next)=>{
 });
 
 
+// @desc   assign driver
+// @route  PUT /api/orders/:id/assign-driver
+// access  public/ (admin/manager)
+exports.assignDriver = asyncHandler(async(req,res,next)=>{
+    const order = await Order.findById(req.params.id);
+
+    if(!order){
+        return next(new ApiError('order not found',404));
+    }
+
+    const driver = await User.findById(req.body.driverId);
+
+    if(! driver){
+        return next(new ApiError('Driver not found',404));
+    }
+    if(driver.role !== 'driver'){
+        return next(new ApiError('User selected not driver',404));
+    }
+
+    order.driver = driver._id;
+    await order.save();
+
+    res.status(200).json({status:'success',data:order});
+});
 
 // @desc   get list of orders
 // @route  GET /api/orders/

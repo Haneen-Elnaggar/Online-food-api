@@ -2,6 +2,7 @@ const express = require('express');
 
 const {
     createCashOrder,
+    assignDriver,
     filterOrdersForLoggedUser,
     getAllOrders,
     getOrder,
@@ -23,5 +24,6 @@ router.get('/',AuthService.allowedTo('user','admin','manager'),filterOrdersForLo
 router.get('/:id',AuthService.allowedTo('admin','manager'),getOrder);
 router.put('/:id/status',AuthService.allowedTo('admin','manager'),updateOrderStatus);
 router.put('/:id/pay',AuthService.allowedTo('admin','manager'),updateOrderToPaid);
+router.put('/:id/assign-driver',AuthService.allowedTo('admin','manager'),assignDriver);
 
 module.exports = router;

@@ -22,8 +22,9 @@ dbConnection();
 
 const app = express()
 const server = http.createServer(app);
-initSocket(server);
+const io = initSocket(server);
 
+app.set('io',io)
 app.use(express.static('public'));
 
 // Middleware

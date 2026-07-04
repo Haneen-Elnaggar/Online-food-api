@@ -2,6 +2,7 @@ const socketio = require('socket.io');
 const jwt = require('jsonwebtoken');
 
 const User = require('../models/userModel');
+const Order = require("../models/orderModel");
 
 module.exports = function(server){
 
@@ -28,7 +29,6 @@ module.exports = function(server){
 
             const room = `user_${user._id}`;
             socket.join(room);
-            console.log(`${socket.user.name} joined ${room}`);
 
             next()
         }catch(err){
@@ -101,6 +101,28 @@ module.exports = function(server){
 
             cb({success:true});
         });
+
+        socket.on('joinOrder',(orderId)=>{
+            socket.join(orderId);
+        })
+
+        socket.on("driverLocation",async({ orderId, lat, lng })=>{
+            const order = await Order.findById(orderId);
+
+            if(!order) return;
+            if(!order.driver) return;
+
+            if(order.driver.toString() !== socket.user._id.toString()) return;
+
+            order.driverCurrentLocation = {lat,lng};
+
+            await order.save();
+
+            io.to(orderId).emit("driverLocationUpdated",{
+                lat,
+                lng
+            })
+        })
 
         socket.on('disconnect',()=>{
 

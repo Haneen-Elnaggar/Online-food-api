@@ -39,11 +39,27 @@ const orderSchema = new mongoose.Schema({
         phone:String,
         city:String
     },
-    deliveryTime:Number
+    deliveryTime:Number,
+    driver:{
+        type:mongoose.Schema.ObjectId,
+        ref:'User'
+    },
+    deliveryLocation:{
+        lat:Number,
+        lng:Number
+    },
+    driverCurrentLocation:{
+        lat:Number,
+        lng:Number
+    }
 },{timestamps:true});
 
 orderSchema.pre(/^find/,function(){
     this.populate({path:'user',select:'name phone'})
+    .populate({
+        path: 'driver',
+        select: 'name phone'
+    })
     .populate({path:'cartItems.product',select:'name'});
 })
 
