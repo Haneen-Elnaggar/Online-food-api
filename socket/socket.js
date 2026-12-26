@@ -124,6 +124,24 @@ module.exports = function(server){
             })
         })
 
+        socket.on("customerLocation",async({orderId,lat,lng})=>{
+            const order = await Order.findById(orderId);
+
+            if(!order) return;
+            if(!order.user) return;
+
+            if(order.user.toString() !== socket.user._id.toString()) return;
+
+            order.customerCurrentLocation = {lat,lng};
+
+            await order.save();
+
+            io.to(orderId).emit("customerLocationUpdated",{
+                lat,
+                lng
+            })
+        })
+
         socket.on('disconnect',()=>{
 
             customers = customers.filter(

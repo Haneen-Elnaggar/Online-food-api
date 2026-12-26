@@ -48,6 +48,10 @@ const orderSchema = new mongoose.Schema({
         lat:Number,
         lng:Number
     },
+    customerCurrentLocation:{
+    lat:Number,
+    lng:Number
+    },
     driverCurrentLocation:{
         lat:Number,
         lng:Number
